@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Mahasiswa - Basis Data</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #a64bf4, #ffffff);
+      color: #333;
+      transition: all 0.3s ease;
+      overflow-x: hidden;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    body.dark {
+      background: linear-gradient(135deg, #2c003e, #1e1e1e);
+      color: #eee;
+    }
+
+    /* Canvas bintang */
+    #starCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 1;
+      transition: background 0.3s ease;
+    }
+    body.dark .container {
+      background: rgba(44,44,44,0.9);
+    }
+
+    .profile {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 20px;
+    }
+    .profile img {
+      border-radius: 50%;
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border: 3px solid #a64bf4;
+      transition: all 0.3s ease;
+    }
+    .profile img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #ff69b4;
+    }
+
+    .profile h1 {
+      margin: 0;
+      color: #444;
+    }
+    body.dark .profile h1 {
+      color: #eee;
+    }
+
+    .buttons {
+      margin-top: 10px;
+    }
+    button {
+      padding: 6px 12px;
+      margin: 5px 5px 0 0;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #a64bf4;
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+    button:hover {
+      background: #7b2cbf;
+    }
+
+    .posts h2 {
+      margin-top: 30px;
+      color: #333;
+    }
+    body.dark .posts h2 {
+      color: #eee;
+    }
+
+    details {
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 10px;
+      background: #fefefe;
+      transition: all 0.3s ease;
+    }
+    body.dark details {
+      background: #3a3a3a;
+      border-color: #555;
+    }
+
+    /* Animasi teks postingan */
+    details p {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    details[open] p {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .socials {
+      margin-top: 20px;
+    }
+    .socials a {
+      margin-right: 10px;
+      text-decoration: none;
+      color: #a64bf4;
+      font-weight: bold;
+    }
+    .socials a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .profile {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starCanvas"></canvas>
+  
+  <div class="container">
+    <!-- Profil -->
+    <div class="profile">
+      <img id="profileImg" src="foto1.png" alt="Foto Profil Tassa">
+      <div>
+        <h1>🧕🏻Nama: Tassa Safitri</h1>
+        <p><b>🎓NIM:</b> 24416255201022</p>
+        <p><b>🏫Email:</b> if24.tassasafitri@mhs.ubpkarawang.ac.id</p>
+        <p><b>📞Phone:</b> +62 8811511406</p>
+        <p><b>📍Location:</b> Karawang</p>
+        <p><b>🏫Status:</b> Aktif</p>
+
+        <div class="buttons">
+          <button id="changePhoto">Ganti Foto Profil</button>
+          <button id="removePhoto">Hapus Foto Profil</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Deskripsi -->
+    <blockquote>
+      “Mahasiswa aktif yang sedang belajar dan mendalami ilmu Basis Data untuk pengembangan aplikasi nyata.”
+    </blockquote>
+
+    <!-- Postingan -->
+    <div class="post-card">
+    <details>
+      <summary>💫 Apa yang anda harapkan dari MK Basis Data</summary>
+      <p>Saya berharap dari mata kuliah Basis Data dapat memahami konsep dasar penyimpanan, pengelolaan, dan manipulasi data secara efektif. Selain itu, saya ingin mampu merancang database yang baik, menggunakan bahasa SQL dengan benar, serta bisa mengaplikasikan basis data dalam pembuatan aplikasi nyata. Dengan pemahaman yang mendalam, saya berharap dapat berkontribusi dalam proyek-proyek teknologi yang bermanfaat bagi masyarakat.</p>
+    </details>
+  </div>
+
+  <div class="post-card">
+    <details>
+      <summary>🌟 Apa itu Basis Data</summary>
+      <p>Basis data adalah kumpulan data yang saling berhubungan dan terorganisir dengan baik sehingga dapat diakses, dikelola, dan diperbarui dengan mudah. Basis data digunakan untuk menyimpan informasi secara sistematis agar dapat dimanfaatkan dalam pengambilan keputusan dan mendukung sistem informasi. Dalam era digital saat ini, basis data menjadi fondasi utama dari hampir semua aplikasi dan sistem yang kita gunakan sehari-hari.</p>
+    </details>
+  </div>
+
+  <div class="post-card">
+    <details>
+      <summary>🌙 Apa itu Conceptual Database</summary>
+      <p>Conceptual Database (Model Konseptual) adalah representasi tingkat tinggi dari struktur data dalam basis data yang berfokus pada gambaran umum data serta hubungan antar data. Model ini biasanya digambarkan menggunakan Entity Relationship Diagram (ERD) untuk menunjukkan entitas, atribut, dan relasi tanpa memperhatikan detail teknis implementasi. Model konseptual membantu dalam memahami kebutuhan bisnis dan menjadi panduan untuk tahap desain selanjutnya.</p>
+    </details>
+  </div>
+
+  <div class="post-card">
+    <details>
+      <summary>🪐 Apa itu Physical Model</summary>
+      <p>Physical Model adalah representasi basis data yang lebih teknis dan spesifik, menggambarkan bagaimana data benar-benar disimpan di dalam sistem manajemen basis data (DBMS). Model ini mencakup detail seperti tipe data, panjang field, indeks, partisi, serta optimasi penyimpanan agar basis data dapat bekerja secara efisien. Physical model mempertimbangkan aspek performa, keamanan, dan implementasi teknis yang sesungguhnya dalam sistem database.</p>
+      </details>
+    </div>
+
+    <!-- Sosial Media & Website -->
+    <div class="socials">
+      <p>📌 Sosial Media & Website:</p>
+      <a href="https://www.instagram.com/_imsaaftr" target="_blank">Instagram</a>
+      <a href="https://www.ubp.ac.id" target="_blank">Website UBP</a>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script>
+    // Mode gelap/terang
+    const toggleMode = document.createElement("button");
+    toggleMode.textContent = "🌙/☀ Mode";
+    toggleMode.style.marginTop = "10px";
+    toggleMode.onclick = () => document.body.classList.toggle("dark");
+    document.querySelector(".container").appendChild(toggleMode);
+
+    // Tombol ganti/hapus foto profil
+    const profileImg = document.getElementById("profileImg");
+    document.getElementById("changePhoto").onclick = () => {
+      profileImg.src = prompt("Masukkan URL foto profil baru:");
+    };
+    document.getElementById("removePhoto").onclick = () => {
+      profileImg.src = "";
+      profileImg.alt = "Foto Profil Dihapus";
+    };
+
+    // Animasi bintang
+    const canvas = document.getElementById("starCanvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const stars = [];
+    for (let i = 0; i < 120; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 1.5,
+        alpha: Math.random()
+      });
+    }
+
+    function drawStars() {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle = "white";
+      stars.forEach(star => {
+        ctx.globalAlpha = star.alpha;
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI*2);
+        ctx.fill();
+        star.alpha += (Math.random() - 0.5) * 0.05;
+        if (star.alpha < 0) star.alpha = 0;
+        if (star.alpha > 1) star.alpha = 1;
+      });
+    }
+
+    // Shooting star
+    let shootingStars = [];
+    function createShootingStar() {
+      shootingStars.push({
+        x: Math.random() * canvas.width,
+        y: 0,
+        length: 200,
+        speed: 5 + Math.random() * 5,
+        angle: Math.PI / 4
+      });
+    }
+    setInterval(createShootingStar, 5000);
+
+    function drawShootingStars() {
+      shootingStars.forEach((s, i) => {
+        ctx.strokeStyle = "white";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(s.x, s.y);
+        ctx.lineTo(s.x - s.length * Math.cos(s.angle), s.y - s.length * Math.sin(s.angle));
+        ctx.stroke();
+        s.x += s.speed * Math.cos(s.angle);
+        s.y += s.speed * Math.sin(s.angle);
+        if (s.x > canvas.width || s.y > canvas.height) {
+          shootingStars.splice(i, 1);
+        }
+      });
+    }
+
+    function animate() {
+      drawStars();
+      drawShootingStars();
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
